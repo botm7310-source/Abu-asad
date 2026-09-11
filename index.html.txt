@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#020610">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ابو اسد | iPhone 17 Pro Max</title>
+<style>
+:root{--brd:rgba(255,255,255,.28)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  background:#020610;color:#eaf6ff;
+  overflow:hidden;position:fixed;inset:0;user-select:none;
+  -webkit-user-select:none;
+}
+
+/* خلفية مائية */
+.bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 60% at 10% -10%,#0d3c66 0%,transparent 60%),
+    radial-gradient(ellipse 80% 55% at 95% 110%,#14406f 0%,transparent 60%),
+    linear-gradient(180deg,#02060f,#07162b 50%,#02060f);}
+.water{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.45;
+  background:repeating-conic-gradient(from 0deg at 30% 40%,rgba(60,170,255,.05) 0 2deg,transparent 2deg 10deg);
+  animation:spin 100s linear infinite;will-change:transform;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:fixed;z-index:1;width:60vmax;height:60vmax;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(60,150,255,.14),transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);animation:breathe 6s ease-in-out infinite;}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.bubbles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(120,200,255,.06) 60%,transparent);
+  border:1px solid rgba(255,255,255,.12);animation:rise linear infinite;will-change:transform;}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:.7}
+  100%{transform:translateY(-115vh) translateX(30px);opacity:0}}
+
+/* المسرح */
+.stage{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+
+/* ---------- الجهاز ---------- */
+.phone{
+  position:relative;
+  width:min(400px,92vw);
+  aspect-ratio:400/830;
+  max-height:calc(100dvh - 40px);
+  border-radius:58px;
+  transform-style:preserve-3d;
+  transition:transform .15s ease-out;
+  will-change:transform;
+  touch-action:pan-y;
+}
+.frame{
+  position:absolute;inset:0;border-radius:58px;
+  background:linear-gradient(145deg,#4a5568,#1a2230 30%,#3d4a5d 50%,#101826 70%,#39465a);
+  box-shadow:
+    0 40px 90px rgba(0,0,0,.75),
+    0 0 80px rgba(50,140,255,.18),
+    inset 0 1px 1px rgba(255,255,255,.4);
+  transform:translateZ(-14px);
+}
+.side-btn{position:absolute;width:4px;border-radius:3px;
+  background:linear-gradient(90deg,#2b3646,#57677e,#2b3646);
+  transform:translateZ(-4px);pointer-events:none}
+.sb1{left:-4px;top:17%;height:52px}
+.sb2{left:-4px;top:26%;height:52px}
+.sb3{left:-4px;top:35%;height:80px}
+.sb4{right:-4px;top:28%;height:100px}
+.screen{
+  position:absolute;inset:9px;border-radius:50px;overflow:hidden;
+  background:linear-gradient(180deg,#051120 0%,#0a2240 45%,#061a33 100%);
+  transform:translateZ(6px);
+  box-shadow:inset 0 0 40px rgba(0,80,180,.25);
+  display:flex;flex-direction:column;
+}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.09) 55%,transparent 70%);
+  background-size:250% 100%;animation:sheen 7s ease-in-out infinite;}
+@keyframes sheen{0%,60%{background-position:200% 0}100%{background-position:-60% 0}}
+
+.island{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:118px;height:34px;border-radius:20px;background:#000;z-index:40;
+  box-shadow:inset 0 0 4px rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.island .cam{width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#2a4a6e,#050a12 70%);
+  box-shadow:0 0 0 2px #111}
+.island .lens{width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#33507a,#060b14 70%);}
+
+/* شاشة الرسالة الترحيبية */
+.welcome{
+  position:absolute;inset:0;z-index:30;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 28px;gap:16px;text-align:center;
+  background:rgba(4,14,30,.55);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:opacity .8s,transform .8s;
+}
+.welcome.hide{opacity:0;transform:scale(1.15);pointer-events:none}
+.w-ico{font-size:52px;animation:floaty 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 20px rgba(120,200,255,.5))}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.w-title{font-size:34px;font-weight:800;letter-spacing:1px;
+  background:linear-gradient(135deg,#fff,#8fd4ff 50%,#c9a5ff);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shineTxt 4s linear infinite;background-size:200% 100%;}
+@keyframes shineTxt{to{background-position:-200% 0}}
+.w-sub{font-size:15px;color:#b9d4ef;line-height:1.9;min-height:70px}
+.w-name{font-size:20px;font-weight:800;color:#8fd4ff;text-shadow:0 0 24px rgba(90,190,255,.8)}
+.enter-btn{
+  margin-top:8px;padding:14px 44px;border-radius:99px;
+  border:1px solid rgba(160,220,255,.5);
+  background:linear-gradient(135deg,rgba(70,160,255,.25),rgba(150,100,255,.25));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#eaf6ff;font-size:16px;font-weight:700;
+  cursor:pointer;font-family:inherit;
+  box-shadow:0 10px 30px rgba(60,140,255,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:pulseBtn 2.4s infinite;transition:transform .2s;
+}
+@keyframes pulseBtn{50%{box-shadow:0 10px 45px rgba(100,160,255,.6),inset 0 1px 0 rgba(255,255,255,.35)}}
+.enter-btn:active{transform:scale(.93)}
+
+/* سطح الشاشة الرئيسية */
+.home{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
+  justify-content:space-between;padding:70px 24px 26px;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.home::-webkit-scrollbar{width:0}
+.clock{text-align:center;transform:translateZ(20px)}
+.clock .time{font-size:58px;font-weight:200;letter-spacing:2px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.clock .date{font-size:14px;color:#bcd7f2;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px;
+  transform:translateZ(20px);margin:20px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;text-decoration:none;color:#eaf6ff;background:none;border:none;font-family:inherit}
+.app-icon{
+  width:62px;height:62px;border-radius:17px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 18px rgba(0,0,0,.55),
+             inset 0 1.5px 0 rgba(255,255,255,.45),
+             inset 0 -6px 12px rgba(0,0,0,.25);
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1),box-shadow .25s;
+  transform-style:preserve-3d;
+}
+.app:active .app-icon{transform:scale(.82)}
+@media (hover:hover){
+  .app:hover .app-icon{transform:translateY(-6px) scale(1.08) rotateX(8deg)}
+}
+.app span{font-size:11.5px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.tt{background:linear-gradient(145deg,#3a3a3a,#000)}
+.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sc{background:linear-gradient(145deg,#fffc00,#d3cd00)}
+.wa{background:linear-gradient(145deg,#2fe371,#0a9e4b)}
+.tg{background:linear-gradient(145deg,#37aee2,#1478b3)}
+.ai{background:linear-gradient(145deg,#b06bff,#5b3df0)}
+
+/* dock زجاجي */
+.dock{
+  display:flex;justify-content:space-around;align-items:center;
+  padding:12px 14px;border-radius:28px;transform:translateZ(20px);
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.4);
+}
+.dock .app-icon{width:56px;height:56px}
+
+/* ---------- المساعد الذكي ---------- */
+#aiFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+  width:58px;height:58px;border-radius:50%;border:1px solid rgba(190,150,255,.5);
+  background:linear-gradient(145deg,rgba(150,100,255,.92),rgba(60,90,255,.92));
+  display:flex;align-items:center;justify-content:center;font-size:25px;cursor:pointer;
+  box-shadow:0 12px 30px rgba(130,90,255,.5),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .2s;animation:pulseFab 3s infinite;
+  touch-action:manipulation}
+@keyframes pulseFab{50%{box-shadow:0 12px 45px rgba(150,100,255,.8)}}
+#aiFab:active{transform:scale(.88)}
+
+#aiPanel{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:61;
+  width:min(330px,90vw);max-height:min(62dvh,500px);display:none;flex-direction:column;
+  background:rgba(8,18,38,.9);border:1px solid rgba(150,200,255,.32);border-radius:24px;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 20px 50px rgba(0,0,0,.65);overflow:hidden;
+  transition:opacity .25s,transform .25s}
+#aiPanel.show{display:flex;opacity:1;transform:translateY(0)}
+#aiHead{display:flex;align-items:center;gap:8px;padding:12px 15px;cursor:pointer;
+  background:rgba(130,85,255,.18);font-size:14px;font-weight:700;user-select:none}
+#aiBody{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1;
+  -webkit-overflow-scrolling:touch}
+#aiBody::-webkit-scrollbar{width:0}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.7;animation:pop .3s;word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.bot{background:rgba(255,255,255,.1);align-self:flex-start;border:1px solid rgba(255,255,255,.12)}
+.msg.me{background:linear-gradient(135deg,#3b82f6,#8b5cf6);align-self:flex-end}
+.msg.typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.msg.typing span{width:6px;height:6px;border-radius:50%;background:#8fd4ff;animation:blink 1.4s infinite}
+.msg.typing span:nth-child(2){animation-delay:.2s}
+.msg.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+#aiInput{display:flex;gap:6px;padding:10px;border-top:1px solid rgba(255,255,255,.1)}
+#aiInput input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:9px 12px;color:#fff;font-size:13px;outline:none;
+  font-family:inherit;min-width:0}
+#aiInput input:focus{border-color:rgba(150,200,255,.5)}
+#aiInput button{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border:none;color:#fff;
+  border-radius:12px;padding:0 15px;font-size:16px;cursor:pointer;
+  touch-action:manipulation;transition:transform .15s}
+#aiInput button:active{transform:scale(.9)}
+
+/* توست */
+.toast{position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%) translateY(20px);
+  background:rgba(15,30,55,.95);border:1px solid rgba(150,210,255,.4);color:#eaf6ff;
+  padding:10px 24px;border-radius:99px;font-size:13px;opacity:0;z-index:99;
+  transition:all .4s;pointer-events:none;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* استجابة */
+@media (max-height:760px){
+  .phone{width:min(340px,90vw)}
+  .clock .time{font-size:44px}
+  .app-icon{width:52px;height:52px}
+  .grid{gap:14px 10px}
+}
+@media (max-height:640px){
+  .home{padding:60px 20px 20px}
+  .clock .time{font-size:36px}
+  .app-icon{width:46px;height:46px}
+  .grid{gap:10px 8px}
+  .app span{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="water"></div><div class="glow"></div>
+<div class="bubbles" id="bubbles"></div>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="frame"></div>
+    <div class="side-btn sb1"></div><div class="side-btn sb2"></div>
+    <div class="side-btn sb3"></div><div class="side-btn sb4"></div>
+    <div class="screen">
+      <div class="island"><div class="cam"></div><div class="lens"></div></div>
+
+      <!-- الرسالة الترحيبية -->
+      <div class="welcome" id="welcome">
+        <div class="w-ico">💎</div>
+        <div class="w-title">أهلاً وسهلاً بك</div>
+        <div class="w-sub" id="wText"></div>
+        <div class="w-name">✨ المطور ابو اسد ✨</div>
+        <button class="enter-btn" id="enterBtn" type="button">ادخل إلى عالمي ✨</button>
+      </div>
+
+      <!-- الشاشة الرئيسية -->
+      <div class="home">
+        <div class="clock">
+          <div class="time" id="time">--:--</div>
+          <div class="date" id="date"></div>
+        </div>
+        <div class="grid">
+          <a class="app" href="https://www.tiktok.com/@65.d2?_r=1&_t=ZS-99anytvKSCi" target="_blank" rel="noopener">
+            <div class="app-icon tt"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M19.6 6.7c-1.7-.4-3.1-1.5-3.9-3.1-.2-.4-.3-.9-.4-1.4h-3.3v12.6c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7c.3 0 .6 0 .8.1V8.7c-.3 0-.5-.1-.8-.1-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6V8.9c1.3.9 2.9 1.5 4.6 1.5V7.1c-.1 0-.2 0-.3-.4z"/></svg></div>
+            <span>تيك توك</span></a>
+          <a class="app" href="https://www.instagram.com/65.d10" target="_blank" rel="noopener">
+            <div class="app-icon ig"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.3 4 3.9 2.4 7.1 2.3c1.3-.1 1.7-.1 4.9-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></div>
+            <span>انستا</span></a>
+          <a class="app" href="https://snapchat.com/t/Nx08ZScY" target="_blank" rel="noopener">
+            <div class="app-icon sc"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c3 0 5.3 2.2 5.5 5.4.1 1.2 0 2.4.1 3.6.4.4 1.1.5 1.7.5.5 0 1.2-.1 1.4.4.2.6-.4 1-1 1.4-1.1.8-2.6 1.4-3 2.6-.1.5.2 1 .6 1.3 1 .8 2.2 1.2 3.5 1.4.3 0 .7.1.7.5 0 .5-.6.7-1.1.9-1.2.4-2.6.5-3.6 1.2-.5.3-.7.8-1.2 1-.6.2-1.3-.2-2-.2s-1.4.4-2 .2c-.5-.2-.7-.7-1.2-1-1-.7-2.4-.8-3.6-1.2-.5-.2-1.1-.4-1.1-.9 0-.4.4-.5.7-.5 1.3-.2 2.5-.6 3.5-1.4.4-.3.7-.8.6-1.3-.4-1.2-1.9-1.8-3-2.6-.6-.4-1.2-.8-1-1.4.2-.5.9-.4 1.4-.4.6 0 1.3-.1 1.7-.5.1-1.2 0-2.4.1-3.6C6.7 4.2 9 2 12 2z"/></svg></div>
+            <span>سناب</span></a>
+          <a class="app" href="https://wa.me/9647722424375" target="_blank" rel="noopener">
+            <div class="app-icon wa"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 2 1.1 1 2 1.2 2.3 1.4.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></div>
+            <span>واتساب</span></a>
+          <a class="app" href="https://t.me/i1g16" target="_blank" rel="noopener">
+            <div class="app-icon tg"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.3L2.7 10.4c-1 .4-1 1.8.1 2.1l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.4 4.6 3.4c.8.6 2 .1 2.1-.9l2.7-15.1zM8.4 12.9l8.9-5.6c.3-.2.5.2.3.4l-7.3 6.8-.3 3-1.6-4.6z"/></svg></div>
+            <span>تلكرام</span></a>
+          <button class="app" id="aiApp" type="button">
+            <div class="app-icon ai">🤖</div>
+            <span>مساعد AI</span></button>
+        </div>
+        <div class="dock">
+          <a class="app" href="https://www.tiktok.com/@65.d2" target="_blank" rel="noopener">
+            <div class="app-icon tt"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M19.6 6.7c-1.7-.4-3.1-1.5-3.9-3.1-.2-.4-.3-.9-.4-1.4h-3.3v12.6c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7c.3 0 .6 0 .8.1V8.7c-.3 0-.5-.1-.8-.1-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6V8.9c1.3.9 2.9 1.5 4.6 1.5V7.1c-.1 0-.2 0-.3-.4z"/></svg></div></a>
+          <a class="app" href="https://wa.me/9647722424375" target="_blank" rel="noopener">
+            <div class="app-icon wa"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.1.3.7 1.2 1.6 2 1.1 1 2 1.2 2.3 1.4.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></div></a>
+          <a class="app" href="https://www.instagram.com/65.d10" target="_blank" rel="noopener">
+            <div class="app-icon ig"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.3 4 3.9 2.4 7.1 2.3c1.3-.1 1.7-.1 4.9-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></div></a>
+          <a class="app" href="https://t.me/i1g16" target="_blank" rel="noopener">
+            <div class="app-icon tg"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.3L2.7 10.4c-1 .4-1 1.8.1 2.1l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.4 4.6 3.4c.8.6 2 .1 2.1-.9l2.7-15.1zM8.4 12.9l8.9-5.6c.3-.2.5.2.3.4l-7.3 6.8-.3 3-1.6-4.6z"/></svg></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="aiFab" type="button" aria-label="مساعد">🤖</button>
+<div id="aiPanel" role="dialog">
+  <div id="aiHead">🤖 مساعد ابو اسد الذكي <span style="margin-inline-start:auto;font-size:11px;opacity:.6">تصغير ▾</span></div>
+  <div id="aiBody"></div>
+  <div id="aiInput">
+    <input id="aiText" type="text" placeholder="اسأل عن أي حساب..." enterkeyhint="send" autocomplete="off">
+    <button id="aiSend" type="button">➤</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* ============ 1) فقاعات ============ */
+(function(){
+  const bEl = document.getElementById('bubbles');
+  const frag = document.createDocumentFragment();
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const s=8+Math.random()*40;
+    b.style.width=b.style.height=s+'px';
+    b.style.left=(Math.random()*100)+'%';
+    b.style.animationDuration=(9+Math.random()*14)+'s';
+    b.style.animationDelay=(Math.random()*14)+'s';
+    frag.appendChild(b);
+  }
+  bEl.appendChild(frag);
+})();
+
+/* ============ 2) الساعة الحقيقية ============ */
+function clock(){
+  const d=new Date();
+  const t=document.getElementById('time');
+  const dt=document.getElementById('date');
+  if(t) t.textContent=d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+  if(dt) dt.textContent=d.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});
+}
+clock();setInterval(clock,10000);
+
+/* ============ 3) ميلان 3D — محسّن للجوال ============ */
+(function(){
+  const phone=document.getElementById('phone');
+  if(!phone) return;
+  let rafId=null, tx=0, ty=0;
+  function apply(){
+    phone.style.transform=`rotateY(${tx*10}deg) rotateX(${-ty*8}deg) translateZ(0)`;
+    rafId=null;
+  }
+  function tilt(x,y){
+    tx=x;ty=y;
+    if(!rafId) rafId=requestAnimationFrame(apply);
+  }
+  // كمبيوتر
+  window.addEventListener('mousemove',e=>tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5),{passive:true});
+  // جوال — فقط بلمسة واحدة وليس أثناء التمرير
+  let touching=false;
+  window.addEventListener('touchstart',e=>{if(e.touches.length===1)touching=true;},{passive:true});
+  window.addEventListener('touchmove',e=>{
+    if(!touching||e.touches.length!==1)return;
+    const t=e.touches[0];
+    // تجاهل إذا كان المستخدم يمرر
+    if(Math.abs(e.target?.scrollTop||0)>0)return;
+    tilt(t.clientX/innerWidth-.5,t.clientY/innerHeight-.5);
+  },{passive:true});
+  window.addEventListener('touchend',()=>{touching=false;tx=0;ty=0;
+    if(!rafId)rafId=requestAnimationFrame(apply);},{passive:true});
+  // إعادة ضبط عند تغيير الاتجاه
+  window.addEventListener('orientationchange',()=>{tx=0;ty=0;apply();});
+})();
+
+/* ============ 4) الكتابة الترحيبية — تبدأ بعد التحميل ============ */
+(function(){
+  const msg='يسعدني تواجدك هنا ✨\nهذا عالمي الخاص — جميع حساباتي الرسمية\nفي جهاز iPhone 17 Pro Max بتصميمٍ زجاجي فاخر.\nاختر التطبيق وتابعني أينما تحب 💎';
+  const wt=document.getElementById('wText');
+  let ci=0, timer=null;
+  function type(){
+    if(ci<=msg.length){
+      wt.innerHTML=msg.slice(0,ci).replace(/\n/g,'<br>');
+      ci++;
+      timer=setTimeout(type,45);
+    }
+  }
+  window.addEventListener('load',()=>setTimeout(type,600),{once:true});
+})();
+
+/* ============ 5) زر الدخول ============ */
+document.getElementById('enterBtn').addEventListener('click',()=>{
+  document.getElementById('welcome').classList.add('hide');
+  // اهتزاز خفيف
+  if(navigator.vibrate) try{navigator.vibrate(30);}catch(e){}
+  setTimeout(()=>showToast('🚀 أهلاً بك في عالم ابو اسد — اضغط أي تطبيق'),400);
+});
+
+/* ============ 6) روابط ذكية حسب الجهاز ============ */
+(function(){
+  const ua=navigator.userAgent;
+  const isAndroid=/Android/i.test(ua);
+  const isIOS=/iPhone|iPad|iPod/i.test(ua);
+
+  document.querySelectorAll('a[href^="https://t.me/"]').forEach(a=>{
+    const user=a.href.replace('https://t.me/','').split('?')[0];
+    if(isAndroid||isIOS){
+      a.href='tg://resolve?domain='+user;
+    }
+  });
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+    const num=a.href.replace('https://wa.me/','').split('?')[0];
+    if(isIOS){
+      // iOS يحب api.whatsapp
+      a.href='https://api.whatsapp.com/send?phone='+num;
+    }
+  });
+
+  // سناب — لا يوجد scheme موحد، يبقى الويب
+})();
+
+/* ============ 7) المساعد الذكي — مُصلّح بالكامل ============ */
+(function(){
+  const panel=document.getElementById('aiPanel');
+  const fab=document.getElementById('aiFab');
+  const body=document.getElementById('aiBody');
+  const inp=document.getElementById('aiText');
+  const aiApp=document.getElementById('aiApp');
+  const aiHead=document.getElementById('aiHead');
+  let opened=false;
+
+  /* قاعدة معرفة موسّعة */
+  const KB=[
+    {k:['تيك','tiktok','tik tok'],r:'🎵 تيك توك: @65.d2\nاضغط أيقونة التيك توك داخل الجهاز تنقلك للحساب مباشرة.'},
+    {k:['انستا','انستقرام','instagram','insta','انستغرام'],r:'📸 انستغرام: @65.d10\nاضغط أيقونة الانستا داخل الجهاز.'},
+    {k:['سناب','snap','سنابشات','سناب شات'],r:'👻 سناب شات: اضغط أيقونة السناب الصفراء داخل الجهاز لفتح الحساب.'},
+    {k:['واتس','واتساب','whatsapp'],r:'💬 واتساب: 07722424375\nأيقونة الواتساب تفتح محادثة مباشرة مع ابو اسد.'},
+    {k:['تلكرام','تليجرام','تليكرام','telegram'],r:'✈️ تلكرام: @i1g16\nأيقونة التلكرام الزرقاء تفتح الحساب مباشرة.'},
+    {k:['مطور','من صنع','ابو اسد','مبرمج'],r:'💎 هذا التحفة الرقمية من تطوير المبرمج ابو اسد.\niPhone 17 Pro Max ثلاثي الأبعاد + مساعد ذكي.'},
+    {k:['سلام','مرحبا','هلا','اهلا','السلام'],r:'🤍 أهلاً وسهلاً بك في جهاز ابو اسد الذكي.\nاسألني عن أي تطبيق في الشاشة.'},
+    {k:['ايفون','جهاز','تصميم','شكل'],r:'📱 أنت الآن داخل iPhone 17 Pro Max افتراضي بتصميم زجاجي مائي.\nحرّك إصبعك فوق الشاشة لترى الميلان ثلاثي الأبعاد ✨'},
+    {k:['شكرا','شكراً','مشكور'],r:'🌟 العفو! تشرفت بك.\nلا تنسَ متابعة ابو اسد على كل المنصات.'},
+    {k:['وداع','باي','مع السلامة'],r:'👋 وداعاً! نراك قريباً في عالم ابو اسد.'},
+    {k:['كم','عدد','حساب'],r:'📊 يوجد 5 منصات رسمية: تيك توك، انستا، سناب، واتساب، تلكرام.\nيمكنك فتح أي منها من الشاشة.'},
+    {k:['عنوان','موقع','وين'],r:'📍 جميع الروابط داخل الجهاز.\nاضغط أي أيقونة للانتقال المباشر إلى الحساب.'},
+    {k:['مساعدة','help','ساعدني'],r:'🆘 أنا هنا لمساعدتك!\nجرّب السؤال عن:\n• أي منصة (تيك توك / انستا...)\n• من المطور\n• كيف يعمل الجهاز'},
+  ];
+
+  function aiReply(q){
+    q=q.toLowerCase().trim();
+    for(const e of KB){
+      if(e.k.some(k=>q.includes(k)))return e.r;
+    }
+    return '🤔 سؤال ذكي! جرّب:\n• "وين الانستا"\n• "من المطور"\n• "شنو هذا الجهاز"\n• "كيف أتواصل معاك"';
+  }
+
+  function scrollBottom(){body.scrollTop=body.scrollHeight;}
+
+  function addMsg(t,me){
+    const d=document.createElement('div');
+    d.className='msg '+(me?'me':'bot');
+    d.textContent=t;
+    body.appendChild(d);
+    scrollBottom();
+    return d;
+  }
+
+  function showTyping(){
+    const d=document.createElement('div');
+    d.className='msg bot typing';
+    d.innerHTML='<span></span><span></span><span></span>';
+    body.appendChild(d);
+    scrollBottom();
+    return d;
+  }
+
+  function send(){
+    const v=inp.value.trim();
+    if(!v)return;
+    addMsg(v,true);
+    inp.value='';
+    inp.blur(); // لإخفاء كيبورد الجوال
+    const t=showTyping();
+    setTimeout(()=>{
+      t.remove();
+      addMsg(aiReply(v),false);
+      if(navigator.vibrate) try{navigator.vibrate(15);}catch(e){}
+    },500+Math.random()*400);
+  }
+
+  document.getElementById('aiSend').addEventListener('click',send);
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}
+  });
+
+  function openPanel(){
+    if(opened)return;
+    opened=true;
+    panel.classList.add('show');
+    panel.style.display='flex';
+    fab.style.display='none';
+    if(!body.children.length){
+      setTimeout(()=>addMsg('مرحباً 🤖\nأنا مساعد ابو اسد الذكي.\nاسألني عن: تيك توك، انستا، سناب، واتساب، تلكرام، أو عن المطور.',false),250);
+    }
+    // تركيز مع تأخير لتجنب كيبورد مفاجئ على الجوال
+    if(window.matchMedia('(hover:hover)').matches){
+      setTimeout(()=>inp.focus(),300);
+    }
+  }
+
+  function closePanel(){
+    if(!opened)return;
+    opened=false;
+    panel.classList.remove('show');
+    panel.style.display='none';
+    fab.style.display='flex';
+  }
+
+  fab.addEventListener('click',openPanel);
+  if(aiApp) aiApp.addEventListener('click',openPanel);
+  aiHead.addEventListener('click',closePanel);
+
+  // إغلاق عند الضغط خارج
+  document.addEventListener('click',e=>{
+    if(!opened)return;
+    if(panel.contains(e.target)||fab.contains(e.target)||aiApp?.contains(e.target))return;
+    closePanel();
+  });
+
+  // إصلاح كيبورد الجوال — يرفع اللوحة عند ظهور الكيبورد
+  if(window.visualViewport){
+    const vv=window.visualViewport;
+    vv.addEventListener('resize',()=>{
+      if(!opened)return;
+      const diff=window.innerHeight-vv.height;
+      if(diff>100){
+        panel.style.bottom=(diff+12)+'px';
+      } else {
+        panel.style.bottom='calc(12px + env(safe-area-inset-bottom))';
+      }
+    });
+  }
+
+  // اختصار: زر الهروب
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+})();
+
+/* ============ 8) التوست ============ */
+function showToast(t){
+  const toast=document.getElementById('toast');
+  toast.textContent=t;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>toast.classList.remove('show'),2400);
+}
+
+/* ============ 9) تحية حسب الوقت — بعد الدخول ============ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const h=new Date().getHours();
+    if(h>=5&&h<12)showToast('☀️ صباح الخير من ابو اسد');
+    else if(h<18)showToast('🌤 مساء النور — أهلاً بك');
+    else showToast('🌙 مساء الخير — أهلاً بك في عالم ابو اسد');
+  },3000);
+});
+
+/* ============ 10) منع سحب الصفحة (pull to refresh) ============ */
+document.body.addEventListener('touchmove',e=>{
+  // اسمح بالتمرير فقط داخل .home و #aiBody
+  if(e.target.closest('.home,#aiBody,#aiPanel'))return;
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+
+/* ============ 11) منع النقر المزدوج للتكبير ============ */
+let lastTap=0;
+document.addEventListener('touchend',e=>{
+  const now=Date.now();
+  if(now-lastTap<300){e.preventDefault();}
+  lastTap=now;
+},{passive:false});
+</script>
+</body>
+</html>
